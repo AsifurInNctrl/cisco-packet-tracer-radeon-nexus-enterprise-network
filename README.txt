@@ -42,5 +42,5 @@ The design does not include an ISP/WAN, NAT, Internet routing, VPN, firewall or 
 FILES
 - Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt: editable Packet Tracer project.
 - README.md / README.txt: project overview and setup.
-- assets/: original topology screenshot and simplified network diagram.
+- assets/: simplified logical network diagram.
 - docs/: design review, device inventory, and testing checklist.
