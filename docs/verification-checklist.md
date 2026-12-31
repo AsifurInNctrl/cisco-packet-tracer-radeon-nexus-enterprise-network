@@ -1,59 +1,59 @@
-# Packet Tracer Verification Checklist
+# Packet Tracer Verification Checklist I Will Use
 
-Open `Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt` in Cisco Packet Tracer 8.2.1 or a compatible release. Complete the following tests in Realtime or Simulation mode.
+I will open `Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt` in Cisco Packet Tracer 8.2.1 or a compatible release and use this checklist to verify my configuration. These checks are planned; I have not marked them complete because I have not run the live simulation tests yet.
 
 ## 1. Core routing and OSPF
 
-- [ ] On each router, run `show ip interface brief` and confirm used routed links are up/up.
-- [ ] Run `show ip ospf neighbor` and confirm adjacencies with the other routers and distribution switches.
-- [ ] Run `show ip route ospf` and confirm the twelve department /26 networks are learned.
-- [ ] Confirm unique router IDs, OSPF process 10 and Area 0.
-- [ ] Generate RSA keys and test SSH where remote management is configured.
+- [ ] I will run `show ip interface brief` on each router and confirm that the routed links are up/up.
+- [ ] I will run `show ip ospf neighbor` and confirm the expected adjacencies with the other routers and distribution switches.
+- [ ] I will run `show ip route ospf` and confirm that the twelve department /26 networks are learned.
+- [ ] I will confirm the unique router IDs, OSPF process 10 and Area 0.
+- [ ] I will generate RSA keys and test SSH on the devices where I configured remote management.
 
 ## 2. HSRP and distribution
 
-- [ ] On F1-L3/F2-L3, run `show standby brief` and verify VLANs 10–60 use the intended virtual gateways.
-- [ ] On F3-L3/F4-L3, run `show standby brief` and verify VLANs 70–120 use the intended virtual gateways.
-- [ ] Confirm F1-L3 and F3-L3 are initially Active and their partners are Standby.
-- [ ] Disable a distribution switch or one of its uplinks in a controlled test and verify failover.
-- [ ] Confirm there are no duplicate physical SVI addresses.
+- [ ] I will run `show standby brief` on F1-L3/F2-L3 and verify the virtual gateways for VLANs 10–60.
+- [ ] I will run `show standby brief` on F3-L3/F4-L3 and verify the virtual gateways for VLANs 70–120.
+- [ ] I will confirm that F1-L3 and F3-L3 are initially Active and their partners are Standby.
+- [ ] I will disable a distribution switch or one of its uplinks in a controlled test and verify that HSRP failover works.
+- [ ] I will confirm that the paired distribution switches do not have duplicate physical SVI addresses.
 
 ## 3. VLANs and access security
 
-- [ ] Run `show vlan brief` on switches and confirm VLAN names and access-port membership.
-- [ ] Run `show interfaces trunk` and confirm only intended VLANs traverse each trunk.
-- [ ] Run `show port-security` and inspect sticky MAC learning and shutdown violation mode.
-- [ ] Confirm AP-facing port MAC limits allow the associated wireless clients.
-- [ ] Confirm unused switch ports are administratively down.
+- [ ] I will run `show vlan brief` on the switches and confirm VLAN names and access-port membership.
+- [ ] I will run `show interfaces trunk` and confirm that only the intended VLANs traverse each trunk.
+- [ ] I will run `show port-security` and inspect sticky MAC learning and shutdown violation mode.
+- [ ] I will confirm that AP-facing port MAC limits allow the connected wireless clients.
+- [ ] I will confirm that unused switch ports are administratively down.
 
 ## 4. DHCP and DNS
 
-- [ ] Renew DHCP on at least one client in each VLAN and confirm it receives an address from the correct /26.
-- [ ] Confirm the default gateway is the relevant HSRP virtual IP.
-- [ ] Confirm DNS points to `192.168.12.196`.
-- [ ] Confirm the central DHCP server has twelve scopes and excludes broadcast addresses.
-- [ ] Resolve `www.radeon.local` to `192.168.12.198`, `mail.radeon.local` to `192.168.12.197`, and `dhcp.radeon.local` to `192.168.12.196`.
+- [ ] I will renew DHCP on at least one client in each VLAN and confirm it receives an address from the correct /26.
+- [ ] I will confirm that each client receives the relevant HSRP virtual IP as its default gateway.
+- [ ] I will confirm that clients use `192.168.12.196` for DNS.
+- [ ] I will confirm that the central DHCP server has twelve scopes and that the scopes exclude broadcast addresses.
+- [ ] I will resolve `www.radeon.local` to `192.168.12.198`, `mail.radeon.local` to `192.168.12.197`, and `dhcp.radeon.local` to `192.168.12.196`.
 
 ## 5. Wireless
 
-- [ ] Confirm each of the eleven APs advertises its department SSID.
-- [ ] Replace lab-only wireless keys if reusing the project.
-- [ ] Associate laptops, tablets and smartphones with their intended AP.
-- [ ] Confirm wireless clients receive the correct DHCP address, gateway and DNS settings.
+- [ ] I will confirm that each of the eleven APs advertises its department SSID.
+- [ ] I will replace the lab-only wireless keys before reusing the project.
+- [ ] I will associate laptops, tablets and smartphones with their intended AP.
+- [ ] I will confirm that wireless clients receive the correct DHCP address, gateway and DNS settings.
 
 ## 6. Servers and application tests
 
-- [ ] Browse to `http://www.radeon.local` and `https://www.radeon.local`.
-- [ ] Create at least two mailboxes under `radeon.local` in the Email server service panel.
-- [ ] Configure two endpoint email clients and send a test message using SMTP/POP3.
-- [ ] Confirm the DHCP/DNS, Email and HTTPS servers are reachable from authorized VLANs.
+- [ ] I will browse to `http://www.radeon.local` and `https://www.radeon.local`.
+- [ ] I will create at least two mailboxes under `radeon.local` in the Email server service panel.
+- [ ] I will configure two endpoint email clients and send a test message using SMTP/POP3.
+- [ ] I will confirm that the DHCP/DNS, Email and HTTPS servers are reachable from the VLANs intended to access them.
 
 ## 7. End-to-end connectivity
 
-- [ ] Ping the HSRP default gateway from a wired host in each VLAN.
-- [ ] Ping endpoints in different departments to verify routing.
-- [ ] Test wireless-to-wired server and wired-to-wireless client communication.
-- [ ] Repeat connectivity tests after a router-link or distribution-switch failure.
-- [ ] Decide whether Guest Area should be isolated before real deployment.
+- [ ] I will ping the HSRP default gateway from a wired host in each VLAN.
+- [ ] I will ping endpoints in different departments to verify inter-VLAN routing.
+- [ ] I will test wireless-to-wired server access and wired-to-wireless client communication.
+- [ ] I will repeat connectivity tests after a controlled router-link or distribution-switch failure.
+- [ ] I will review whether Guest Area needs isolation before treating the design as production-ready.
 
-**Current status:** Static file/configuration checks were completed during preparation. Live Packet Tracer simulation tests remain to be completed by opening the .pkt and following this checklist.
+**Current status:** I have completed static checks on the Packet Tracer file and its saved configuration. I still need to open the project in Packet Tracer and complete the live tests above.
