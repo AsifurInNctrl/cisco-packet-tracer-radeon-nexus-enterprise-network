@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+<title>Radeon Nexus four-floor enterprise network</title>
+<desc>Logical diagram of four routers, four Layer 3 distribution switches, twelve departmental access switches, twelve VLANs, eleven wireless access points and three central servers.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#142033}.title{font-size:30px;font-weight:bold}.subtitle{font-size:15px;fill:#526176}.head{font-size:18px;font-weight:bold}.body{font-size:14px}.tiny{font-size:12px;fill:#526176}.router{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.dist{fill:#ede9fe;stroke:#7c3aed;stroke-width:2}.access{fill:#fff;stroke:#64748b;stroke-width:1.5}.floor1{fill:#ecfccb;stroke:#84cc16}.floor2{fill:#cffafe;stroke:#06b6d4}.floor3{fill:#ffedd5;stroke:#f97316}.floor4{fill:#fae8ff;stroke:#d946ef}.line{stroke:#475569;stroke-width:2.5;fill:none}.dash{stroke-dasharray:8 6}
+</style>
+<rect width="1400" height="920" fill="#f8fafc"/>
+<text x="700" y="45" text-anchor="middle" class="title">Radeon Nexus Enterprise Network</text>
+<text x="700" y="72" text-anchor="middle" class="subtitle">Four-floor campus design · 12 departmental VLANs · OSPF Area 0 · HSRP · Central services</text>
+
+<rect x="470" y="105" width="460" height="215" rx="16" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="700" y="135" text-anchor="middle" class="head">Core routing layer · 4 × Cisco 2911</text>
+<rect x="515" y="155" width="150" height="55" rx="8" class="router"/><text x="590" y="178" text-anchor="middle" class="head">R1 · Floor 1</text><text x="590" y="197" text-anchor="middle" class="tiny">OSPF RID 1.1.1.1</text>
+<rect x="735" y="155" width="150" height="55" rx="8" class="router"/><text x="810" y="178" text-anchor="middle" class="head">R2 · Floor 2</text><text x="810" y="197" text-anchor="middle" class="tiny">OSPF RID 2.2.2.2</text>
+<rect x="515" y="235" width="150" height="55" rx="8" class="router"/><text x="590" y="258" text-anchor="middle" class="head">R3 · Floor 3</text><text x="590" y="277" text-anchor="middle" class="tiny">OSPF RID 3.3.3.3</text>
+<rect x="735" y="235" width="150" height="55" rx="8" class="router"/><text x="810" y="258" text-anchor="middle" class="head">R4 · Floor 4</text><text x="810" y="277" text-anchor="middle" class="tiny">OSPF RID 4.4.4.4</text>
+<path d="M665 183H735 M590 210V235 M810 210V235 M665 263H735 M665 170L735 255 M810 170L665 255" class="line dash"/>
+<text x="700" y="310" text-anchor="middle" class="tiny">Six routed /30 router-to-router links · OSPF process 10 · Area 0</text>
+
+<path d="M590 320V355H365V385 M810 320V355H1035V385 M590 355H590V385 M810 355H810V385" class="line dash"/>
+<rect x="130" y="385" width="515" height="100" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="387" y="412" text-anchor="middle" class="head">Distribution pair · Floors 1–2</text>
+<rect x="165" y="430" width="195" height="40" rx="8" class="dist"/><text x="262" y="455" text-anchor="middle" class="body">F1-L3 · HSRP Primary</text>
+<rect x="410" y="430" width="195" height="40" rx="8" class="dist"/><text x="507" y="455" text-anchor="middle" class="body">F2-L3 · HSRP Secondary</text>
+<rect x="755" y="385" width="515" height="100" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1012" y="412" text-anchor="middle" class="head">Distribution pair · Floors 3–4</text>
+<rect x="790" y="430" width="195" height="40" rx="8" class="dist"/><text x="887" y="455" text-anchor="middle" class="body">F3-L3 · HSRP Primary</text>
+<rect x="1035" y="430" width="195" height="40" rx="8" class="dist"/><text x="1132" y="455" text-anchor="middle" class="body">F4-L3 · HSRP Secondary</text>
+<text x="700" y="510" text-anchor="middle" class="tiny">Four Cisco 3650-24PS Layer-3 switches · routed /30 uplinks · HSRP virtual gateways</text>
+
+<path d="M387 485V535H345V560 M1012 485V535H1055V560" class="line"/>
+<rect x="35" y="560" width="650" height="285" rx="15" class="floor1"/>
+<text x="60" y="595" class="head">Floors 1–2 · VLANs 10–60</text>
+<text x="60" y="620" class="tiny">6 × Cisco 2960 access switches · 6 department APs · one VLAN per department</text>
+<g>
+<rect x="65" y="650" width="185" height="48" rx="7" class="access"/><text x="157" y="670" text-anchor="middle" class="body">Management · VLAN 10</text><text x="157" y="688" text-anchor="middle" class="tiny">192.168.10.0/26</text>
+<rect x="270" y="650" width="185" height="48" rx="7" class="access"/><text x="362" y="670" text-anchor="middle" class="body">Research · VLAN 20</text><text x="362" y="688" text-anchor="middle" class="tiny">192.168.10.64/26</text>
+<rect x="475" y="650" width="185" height="48" rx="7" class="access"/><text x="567" y="670" text-anchor="middle" class="body">Human Resources · VLAN 30</text><text x="567" y="688" text-anchor="middle" class="tiny">192.168.10.128/26</text>
+<rect x="65" y="720" width="185" height="48" rx="7" class="access"/><text x="157" y="740" text-anchor="middle" class="body">Marketing · VLAN 40</text><text x="157" y="758" text-anchor="middle" class="tiny">192.168.10.192/26</text>
+<rect x="270" y="720" width="185" height="48" rx="7" class="access"/><text x="362" y="740" text-anchor="middle" class="body">Accounting · VLAN 50</text><text x="362" y="758" text-anchor="middle" class="tiny">192.168.11.0/26</text>
+<rect x="475" y="720" width="185" height="48" rx="7" class="access"/><text x="567" y="740" text-anchor="middle" class="body">Finance · VLAN 60</text><text x="567" y="758" text-anchor="middle" class="tiny">192.168.11.64/26</text>
+</g>
+<text x="360" y="815" text-anchor="middle" class="tiny">Wired PCs/printers + dedicated wireless APs and clients</text>
+
+<rect x="715" y="560" width="650" height="285" rx="15" class="floor3"/>
+<text x="740" y="595" class="head">Floors 3–4 · VLANs 70–120</text>
+<text x="740" y="620" class="tiny">6 × Cisco 2960 access switches · 5 department APs + server-room wired access</text>
+<g>
+<rect x="745" y="650" width="185" height="48" rx="7" class="access"/><text x="837" y="670" text-anchor="middle" class="body">Logistics &amp; Store · 70</text><text x="837" y="688" text-anchor="middle" class="tiny">192.168.11.128/26</text>
+<rect x="950" y="650" width="185" height="48" rx="7" class="access"/><text x="1042" y="670" text-anchor="middle" class="body">Customer Care · 80</text><text x="1042" y="688" text-anchor="middle" class="tiny">192.168.11.192/26</text>
+<rect x="1155" y="650" width="185" height="48" rx="7" class="access"/><text x="1247" y="670" text-anchor="middle" class="body">Guest Area · 90</text><text x="1247" y="688" text-anchor="middle" class="tiny">192.168.12.0/26</text>
+<rect x="745" y="720" width="185" height="48" rx="7" class="access"/><text x="837" y="740" text-anchor="middle" class="body">Administration · 100</text><text x="837" y="758" text-anchor="middle" class="tiny">192.168.12.64/26</text>
+<rect x="950" y="720" width="185" height="48" rx="7" class="access"/><text x="1042" y="740" text-anchor="middle" class="body">ICT · VLAN 110</text><text x="1042" y="758" text-anchor="middle" class="tiny">192.168.12.128/26</text>
+<rect x="1155" y="720" width="185" height="48" rx="7" class="access"/><text x="1247" y="740" text-anchor="middle" class="body">Server Room · 120</text><text x="1247" y="758" text-anchor="middle" class="tiny">192.168.12.192/26</text>
+</g>
+<text x="1040" y="815" text-anchor="middle" class="tiny">Wired PCs/printers, department APs and central server access</text>
+<text x="700" y="890" text-anchor="middle" class="subtitle">Central services in VLAN 120: DHCP/DNS 192.168.12.196 · Email 192.168.12.197 · HTTP/HTTPS 192.168.12.198</text>
+</svg>
