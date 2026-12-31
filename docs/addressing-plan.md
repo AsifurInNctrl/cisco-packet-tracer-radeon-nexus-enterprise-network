@@ -1,8 +1,8 @@
-# IPv4 Addressing Plan
+# IPv4 Addressing Plan I Created
 
-The base network is `192.168.10.0`. The project uses twelve consecutive /26 department/service networks across the 192.168.10.0–192.168.12.255 address space. All /26 networks use subnet mask `255.255.255.192` and provide 62 usable addresses.
+I used `192.168.10.0` as the base network and divided the address space into twelve /26 department and service networks. I used subnet mask `255.255.255.192`, which provides 62 usable host addresses in each subnet.
 
-| Floor | Department | VLAN | Subnet | HSRP gateway | Broadcast |
+| Floor | Department | VLAN | Subnet I assigned | HSRP gateway | Broadcast |
 |---|---|---:|---|---|---|
 | 1 | Management | 10 | `192.168.10.0/26` | `192.168.10.1` | `192.168.10.63` |
 | 1 | Research | 20 | `192.168.10.64/26` | `192.168.10.65` | `192.168.10.127` |
@@ -19,9 +19,9 @@ The base network is `192.168.10.0`. The project uses twelve consecutive /26 depa
 
 ## Gateway and infrastructure addresses
 
-Each department's original gateway address is retained as the HSRP virtual IP. The paired Layer-3 distribution switches have distinct physical SVI addresses ending in .2 and .3. DHCP ranges exclude network, HSRP gateway, physical SVI addresses and broadcast addresses.
+I retained the original gateway addresses as HSRP virtual IPs. I assigned distinct physical SVI addresses ending in .2 and .3 to the paired Layer-3 distribution switches. I excluded the network address, HSRP gateway, physical SVI addresses and broadcast address from DHCP client allocation.
 
-## Server addresses
+## Server addresses I assigned
 
 | Service | Address | VLAN |
 |---|---|---:|
@@ -29,8 +29,8 @@ Each department's original gateway address is retained as the HSRP virtual IP. T
 | Email | `192.168.12.197` | 120 |
 | HTTP/HTTPS | `192.168.12.198` | 120 |
 
-The DNS domain is `radeon.local`. Internal records include `www.radeon.local`, `mail.radeon.local` and `dhcp.radeon.local`.
+I used `radeon.local` as the internal DNS/email domain and added records for `www.radeon.local`, `mail.radeon.local` and `dhcp.radeon.local`.
 
-## Capacity note
+## Capacity calculation
 
-A /26 has 62 usable addresses. Reserving three addresses for one HSRP virtual IP and two physical distribution SVI addresses leaves 59 DHCP client addresses per VLAN. A strict 60-client requirement plus static infrastructure would require a larger prefix such as /25.
+Each /26 subnet has 62 usable addresses. I reserved three addresses for the HSRP virtual gateway and the two physical distribution SVIs, leaving 59 addresses for DHCP clients in each VLAN. If I need to support 60 client devices plus additional static infrastructure addresses, I would change that VLAN to a larger subnet such as /25.
