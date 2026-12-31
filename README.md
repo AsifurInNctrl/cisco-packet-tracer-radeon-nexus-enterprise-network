@@ -111,12 +111,10 @@ The Packet Tracer live simulation engine was not available during file preparati
 
 ```text
 .
-├── Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt
 ├── README.md
 ├── README.txt
 ├── assets/
 │   ├── network-overview.svg
-│   └── original-topology.webp
 └── docs/
     ├── design-review.md
     ├── device-inventory.csv
