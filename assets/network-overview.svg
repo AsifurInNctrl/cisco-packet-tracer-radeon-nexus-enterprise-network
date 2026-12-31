@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
-<title>Radeon Nexus four-floor enterprise network</title>
-<desc>Logical diagram of four routers, four Layer 3 distribution switches, twelve departmental access switches, twelve VLANs, eleven wireless access points and three central servers.</desc>
+<title>The four-floor Radeon Nexus enterprise network I designed</title>
+<desc>Logical overview of the four-floor enterprise network I designed, including four core routers, four Layer 3 distribution switches, twelve access switches, twelve VLANs, eleven access points and three central servers.</desc>
 <style>
 text{font-family:Arial,Helvetica,sans-serif;fill:#142033}.title{font-size:30px;font-weight:bold}.subtitle{font-size:15px;fill:#526176}.head{font-size:18px;font-weight:bold}.body{font-size:14px}.tiny{font-size:12px;fill:#526176}.router{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.dist{fill:#ede9fe;stroke:#7c3aed;stroke-width:2}.access{fill:#fff;stroke:#64748b;stroke-width:1.5}.floor1{fill:#ecfccb;stroke:#84cc16}.floor2{fill:#cffafe;stroke:#06b6d4}.floor3{fill:#ffedd5;stroke:#f97316}.floor4{fill:#fae8ff;stroke:#d946ef}.line{stroke:#475569;stroke-width:2.5;fill:none}.dash{stroke-dasharray:8 6}
 </style>
