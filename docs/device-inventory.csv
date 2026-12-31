@@ -1,0 +1,57 @@
+Device Name,Packet Tracer Device Type,Model / Platform,Role
+R1-Floor1,Router,Cisco 2911,OSPF router
+R2-Floor2,Router,Cisco 2911,OSPF router
+R3-Floor3,Router,Cisco 2911,OSPF router
+R4-Floor4,Router,Cisco 2911,OSPF router
+F1-L3,MultiLayerSwitch,Cisco 3650-24PS,Layer-3 distribution switch
+F2-L3,MultiLayerSwitch,Cisco 3650-24PS,Layer-3 distribution switch
+F3-L3,MultiLayerSwitch,Cisco 3650-24PS,Layer-3 distribution switch
+F4-L3,MultiLayerSwitch,Cisco 3650-24PS,Layer-3 distribution switch
+F1-Management,Switch,Cisco 2960-24TT,Department access switch
+F1-Research,Switch,Cisco 2960-24TT,Department access switch
+F1-Human Resources,Switch,Cisco 2960-24TT,Department access switch
+F2-Accounting,Switch,Cisco 2960-24TT,Department access switch
+F2-Marketing,Switch,Cisco 2960-24TT,Department access switch
+F2-Finance,Switch,Cisco 2960-24TT,Department access switch
+F3-Customer care,Switch,Cisco 2960-24TT,Department access switch
+F3-Logistics and store,Switch,Cisco 2960-24TT,Department access switch
+F3-Guest Area,Switch,Cisco 2960-24TT,Department access switch
+F4-ICT,Switch,Cisco 2960-24TT,Department access switch
+F4-Administration,Switch,Cisco 2960-24TT,Department access switch
+F4-Server Room,Switch,Cisco 2960-24TT,Server room access switch
+Management-Laptop,Laptop,Laptop-PT,Management endpoint
+Management-Printer,Printer,Printer-PT,Management printer
+Management-AP,AccessPoint,AccessPoint-PT,Management wireless AP
+Research-AP,AccessPoint,AccessPoint-PT,Research wireless AP
+Research-PC,PC,PC-PT,Research desktop
+Research-Printer,Printer,Printer-PT,Research printer
+Human Resources-Printer,Printer,Printer-PT,HR printer
+Human Resources-Laptop,Laptop,Laptop-PT,HR laptop
+Human Resources-AP,AccessPoint,AccessPoint-PT,HR wireless AP
+Marketing-AP,AccessPoint,AccessPoint-PT,Marketing wireless AP
+Marketing-PC,PC,PC-PT,Marketing desktop
+Marketing-Printer,Printer,Printer-PT,Marketing printer
+Finance-AP,AccessPoint,AccessPoint-PT,Finance wireless AP
+Finance-Printer,Printer,Printer-PT,Finance printer
+Finance-PC,PC,PC-PT,Finance desktop
+Accounting-AP,AccessPoint,AccessPoint-PT,Accounting wireless AP
+Accounting-Printer,Printer,Printer-PT,Accounting printer
+Accounting-Laptop,Laptop,Laptop-PT,Accounting laptop
+Logistics and store-Laptop,Laptop,Laptop-PT,Logistics laptop
+Customer care-PC,PC,PC-PT,Customer Care desktop
+Administration-PC,PC,PC-PT,Administration desktop
+ICT-Laptop,Laptop,Laptop-PT,ICT laptop
+Guest Area-Laptop,Laptop,Laptop-PT,Guest laptop
+Logistics and store-Printer,Printer,Printer-PT,Logistics printer
+Guest Area-Printer,Printer,Printer-PT,Guest printer
+Customer care-Printer,Printer,Printer-PT,Customer Care printer
+Administration-Printer,Printer,Printer-PT,Administration printer
+ICT-Printer,Printer,Printer-PT,ICT printer
+Guest Area-AP,AccessPoint,AccessPoint-PT,Guest wireless AP
+Administration-AP,AccessPoint,AccessPoint-PT,Administration wireless AP
+Logistics and store-AP,AccessPoint,AccessPoint-PT,Logistics wireless AP
+Customer care-AP,AccessPoint,AccessPoint-PT,Customer Care wireless AP
+ICT-AP,AccessPoint,AccessPoint-PT,ICT wireless AP
+DHCP Server,Server,Server-PT,DHCP and DNS
+EMAIL Server,Server,Server-PT,Email services
+HTTPS Server,Server,Server-PT,HTTP and HTTPS
