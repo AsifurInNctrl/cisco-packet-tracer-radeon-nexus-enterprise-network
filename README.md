@@ -2,29 +2,29 @@
 
 **Project type:** Four-floor enterprise LAN for a banking and insurance office  
 **Platform:** Cisco Packet Tracer 8.2.1.0118  
-**Core technologies:** VLANs, IPv4 subnetting, OSPF, HSRP, DHCP relay, wireless LAN, port security, SSH, DNS, HTTP/HTTPS and email services
+**Technologies:** VLANs, IPv4 subnetting, OSPF, HSRP, DHCP relay, wireless LAN, port security, SSH, DNS, HTTP/HTTPS and email services
 
-I designed and refined this four-floor enterprise network as a Packet Tracer simulation. The design separates twelve departments and service zones into dedicated VLANs, uses OSPF for routed connectivity, and provides redundant default gateways through HSRP. A central server room provides DHCP, DNS, email and web services.
+I designed and configured this four-floor enterprise network as a Cisco Packet Tracer project. I divided the office into twelve departmental and service VLANs, planned a separate /26 IPv4 subnet for each VLAN, and used a hierarchical core-distribution-access design. I configured OSPF for routing between the core and distribution layers and HSRP to provide redundant default gateways. I also included central DHCP/DNS, email and web services.
 
 ## Network overview
 
-![Simplified Radeon Nexus network overview](assets/network-overview.svg)
+![Logical overview of the Radeon Nexus network I designed](assets/network-overview.svg)
 
-The original Packet Tracer topology screenshot is included in `assets/original-topology.webp`.
+### Architecture I designed
 
-### Architecture
-
-| Layer | Devices | Role |
+| Layer | Devices I used | Purpose |
 |---|---|---|
 | Core | 4 Cisco 2911 routers | Routed core links and OSPF Area 0 |
 | Distribution | 4 Cisco 3650-24PS multilayer switches | SVIs, inter-VLAN routing, HSRP and DHCP relay |
-| Access | 12 Cisco 2960-24TT switches | Department wired ports, AP connections and uplinks |
-| Wireless | 11 access points | Dedicated departmental SSIDs |
+| Access | 12 Cisco 2960-24TT switches | Department endpoint connections, AP connections and uplinks |
+| Wireless | 11 access points | Dedicated wireless access for each non-server department |
 | Services | 3 servers | DHCP/DNS, email, and HTTP/HTTPS |
 
-The saved topology contains **75 Packet Tracer devices** and **74 saved link records**.
+My saved topology contains **75 Packet Tracer devices** and **74 saved link records**.
 
 ## Floors, departments and VLANs
+
+I assigned a separate VLAN and /26 subnet to each department or service zone.
 
 | Floor | Department / zone | VLAN | Subnet |
 |---|---|---:|---|
@@ -41,85 +41,91 @@ The saved topology contains **75 Packet Tracer devices** and **74 saved link rec
 | 4 | ICT | 110 | `192.168.12.128/26` |
 | 4 | Server Room | 120 | `192.168.12.192/26` |
 
-All department VLANs use `255.255.255.192 (/26)`. A /26 has 64 total addresses and 62 usable host addresses.
+I used subnet mask `255.255.255.192 (/26)` for all twelve networks. Each /26 contains 64 addresses, including 62 usable host addresses.
 
-## Routing and gateway redundancy
+## Routing and gateway redundancy I configured
 
 - I configured OSPF process 10 in Area 0 across four routers and four Layer-3 distribution switches.
-- The four routers use unique router IDs and six routed point-to-point links.
-- Each distribution switch has two routed /30 uplinks to the router layer.
-- The two distribution switches serving each building section form an HSRP pair.
-- The original department gateway addresses are retained as HSRP virtual IPs. Each distribution switch has its own unique physical SVI address.
-- Department SVIs are advertised into OSPF as passive interfaces; routed uplinks form the OSPF adjacencies.
+- I assigned unique router IDs to the four routers and used six routed point-to-point links between them.
+- I connected each distribution switch to two routers using routed /30 uplinks.
+- I grouped the distribution switches into two HSRP pairs to provide default-gateway redundancy.
+- I retained the original department gateway addresses as HSRP virtual IPs and assigned unique physical SVI addresses to the paired switches.
+- I made the user-facing VLAN SVIs passive in OSPF while keeping the routed uplinks available for OSPF neighbor relationships.
 
-| HSRP group | Primary | Secondary | VLANs |
+| HSRP group | Primary switch | Secondary switch | VLANs |
 |---|---|---|---|
-| Building pair 1 | F1-L3 | F2-L3 | 10–60 |
-| Building pair 2 | F3-L3 | F4-L3 | 70–120 |
+| Distribution pair 1 | F1-L3 | F2-L3 | 10–60 |
+| Distribution pair 2 | F3-L3 | F4-L3 | 70–120 |
 
-## DHCP and server services
+## DHCP and server services I configured
 
-| Service | Device | Address | Purpose |
+| Service | Device | Address | My purpose for it |
 |---|---|---|---|
-| DHCP and DNS | DHCP Server | `192.168.12.196` | Central DHCP scopes and internal name resolution |
+| DHCP and DNS | DHCP Server | `192.168.12.196` | Central address assignment and internal name resolution |
 | Email | EMAIL Server | `192.168.12.197` | SMTP and POP3 for `radeon.local` |
 | Web | HTTPS Server | `192.168.12.198` | Internal HTTP/HTTPS portal |
 
-I configured DHCP relay on the eleven user VLANs so client requests can reach the central server. DHCP pools are scoped to their respective /26 networks and exclude network, gateway and broadcast addresses. Internal DNS records include `www.radeon.local`, `mail.radeon.local` and `dhcp.radeon.local`.
+I configured DHCP relay on the eleven user VLANs so clients can request addresses from the central DHCP server. I created DHCP scopes for the departmental /26 networks and excluded network, gateway, infrastructure and broadcast addresses from client allocation. I added internal DNS records for `www.radeon.local`, `mail.radeon.local` and `dhcp.radeon.local`.
 
-The Packet Tracer Email service still needs mailbox accounts created through its service panel before users can exchange messages.
+I enabled SMTP/POP3 services for the `radeon.local` domain. I still need to create mailbox accounts in Packet Tracer's Email service panel before I can test message delivery.
 
-## Wireless and endpoint security
+## Wireless and endpoint security I implemented
 
-Eleven departments have their own access point and SSID: Management, Research, Human Resources, Marketing, Accounting, Finance, Logistics and Store, Customer Care, Guest Area, Administration and ICT. The server room is wired.
+I assigned a dedicated access point and SSID to each of the eleven non-server departments: Management, Research, Human Resources, Marketing, Accounting, Finance, Logistics and Store, Customer Care, Guest Area, Administration and ICT. I kept the server room wired.
 
-I also applied these configuration improvements:
-- Named VLANs and added interface descriptions.
-- Limited trunk links to the VLANs required on each link.
-- Enabled sticky MAC port security with violation mode set to `shutdown`.
-- Set AP-facing port limits higher than ordinary wired endpoint ports to account for wireless clients behind an access point.
-- Enabled PortFast and BPDU Guard on edge ports.
-- Shut down unused access-switch ports.
-- Added hostnames, local administrative users, enable secrets, password encryption, login banners and disabled DNS lookup on network devices.
-- Prepared SSH-only VTY access.
+I also applied these switch and device settings:
+- I named the VLANs and added interface descriptions to make the configuration easier to read.
+- I restricted trunk links to the VLANs required on each link.
+- I enabled sticky MAC port security with violation mode set to `shutdown`.
+- I allowed higher MAC address limits on AP-facing switch ports to account for wireless clients connected through each access point.
+- I enabled PortFast and BPDU Guard on edge ports.
+- I administratively shut down unused access-switch ports.
+- I configured device hostnames, local administrative users, enable secrets, password encryption, login banners and disabled DNS lookup.
+- I prepared SSH-only VTY access on routers and distribution switches.
 
-RSA key pairs are generated by IOS at runtime. After opening the file, generate RSA keys on routers and distribution switches before testing SSH. The public project uses demonstration credentials and replacement WLAN passphrases; change these before any reuse.
+IOS generates RSA key pairs on the device. I therefore need to generate the keys in Packet Tracer before testing SSH. I replaced the original wireless passphrases with lab-only values; I will change these before reusing the project.
 
-## Open and verify
+## How I will open and verify my project
 
-1. Open `Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt` in Cisco Packet Tracer 8.2.1 or a compatible release.
-2. Generate RSA keys on devices where SSH management is required.
-3. Replace demonstration wireless credentials if you plan to reuse the lab.
-4. Create mailboxes on the Email server under `radeon.local`.
-5. Follow [the verification checklist](docs/verification-checklist.md) to test OSPF neighbors, HSRP, DHCP, DNS, wireless association, HTTP/HTTPS, email and inter-VLAN connectivity.
+1. I will open `Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt` in Cisco Packet Tracer 8.2.1 or a compatible release.
+2. I will generate RSA keys on the devices where I want to test SSH management.
+3. I will replace the demonstration wireless credentials if I reuse the lab.
+4. I will create mailbox accounts on the Email server under `radeon.local`.
+5. I will work through [my verification checklist](docs/verification-checklist.md) to test OSPF neighbors, HSRP, DHCP, DNS, wireless association, HTTP/HTTPS, email and inter-VLAN connectivity.
 
-Useful commands include `show ip ospf neighbor`, `show ip route`, `show standby brief`, `show ip dhcp binding`, `show vlan brief`, `show interfaces trunk`, and `show port-security`.
+Commands I plan to use include `show ip ospf neighbor`, `show ip route`, `show standby brief`, `show ip dhcp binding`, `show vlan brief`, `show interfaces trunk` and `show port-security`.
 
-## Scope and limitations
+## Scope and limitations I identified
 
-This is an internal campus network model. It does not include an ISP/WAN connection, NAT, Internet access, a VPN to another office, or an external firewall. Guest Area currently participates in inter-VLAN routing to match the supplied communication requirement. A production banking or insurance network would need a defined guest-isolation policy and additional firewall controls.
+I designed this as an internal campus network. I did not include an ISP/WAN connection, NAT, Internet access, a VPN to another office or an external firewall. I currently allow Guest Area to participate in inter-VLAN routing to match the supplied communication requirement. Before treating this as a production banking or insurance design, I would add a defined guest-isolation policy and suitable firewall controls.
 
-A /26 contains 62 usable addresses. Reserving three addresses for the HSRP virtual gateway and two physical distribution SVIs leaves 59 DHCP client addresses in each VLAN. This is close to the brief's approximately 60-user target; a strict 60-client requirement plus additional static hosts would call for a larger subnet.
+A /26 contains 62 usable addresses. After I reserve one HSRP virtual gateway and two physical distribution SVI addresses, 59 DHCP client addresses remain in each VLAN. This is close to the brief's approximately 60-user target; to support 60 clients plus additional static infrastructure addresses, I would use a larger subnet such as /25.
 
-## Validation
+## What I have validated so far
 
-I decoded the submitted Packet Tracer file, inspected and updated its XML configuration, re-encoded it, and checked that the resulting file could be decoded and parsed again. Static checks covered the device and link counts, VLANs, routing, HSRP, DHCP scopes and security settings.
+I decoded the submitted Packet Tracer file, inspected and updated its XML configuration, re-encoded it, and checked that I could decode and parse the resulting file again. My static checks covered the device and link counts, VLANs, routing, HSRP, DHCP scopes and security settings.
 
-The Packet Tracer live simulation engine was not available during file preparation. DHCP allocation, OSPF adjacency, HSRP failover, wireless association, server access and end-to-end pings must still be tested in Packet Tracer before the design is described as fully validated.
+I have **not** run the Packet Tracer live simulation engine as part of this preparation. I still need to test DHCP allocation, OSPF adjacency, HSRP failover, wireless association, server access and end-to-end pings in Packet Tracer before I describe the network as fully validated.
 
-## Repository contents
+## Files I included in this repository
 
 ```text
 .
+├── Radeon_Nexus_Enterprise_Network_Cisco_Packet_Tracer.pkt
 ├── README.md
 ├── README.txt
+├── .gitattributes
+├── .gitignore
 ├── assets/
-│   ├── network-overview.svg
+│   └── network-overview.svg
 └── docs/
+    ├── addressing-plan.md
     ├── design-review.md
     ├── device-inventory.csv
     └── verification-checklist.md
 ```
+
+I included the editable Packet Tracer project, a logical network diagram, the IPv4 addressing plan, my design review, an inventory of the devices and a checklist I can use to validate the simulation.
 
 ---
 
